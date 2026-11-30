@@ -1,0 +1,2260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIRASAT — Stories · Arts · Tradition</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 136'%3E%3Cpath d='M60 4C29.072 4 4 28.848 4 59.5C4 92.8 60 132 60 132C60 132 116 92.8 116 59.5C116 28.848 90.928 4 60 4Z' fill='%23B44327'/%3E%3Cpath d='M37 67L60 101L83 67' stroke='%23F6F1E7' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Gurmukhi:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --paper: #f6f1e7;
+      --paper-card: #fffdf9;
+      --ink: #182238;
+      --muted: #5c5346;
+      --terracotta: #b44327;
+      --terracotta-dark: #94341c;
+      --gold: #d59b38;
+      --pine: #2d6a4f;
+      --border: #e2d8c5;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', 'Noto Sans Gurmukhi', system-ui, -apple-system, sans-serif;
+      background-color: var(--paper);
+      background-image: radial-gradient(rgba(180, 67, 39, 0.04) 1px, transparent 0);
+      background-size: 22px 22px;
+      color: var(--ink);
+    }
+
+    .font-display {
+      font-family: 'Fraunces', Georgia, serif;
+    }
+
+    .heritage-stripe {
+      height: 4px;
+      background: linear-gradient(90deg, #b44327 0%, #d59b38 35%, #2d6a4f 70%, #182238 100%);
+    }
+
+    .state-card-active {
+      border-color: var(--terracotta);
+      background-color: #fffaf3;
+      box-shadow: 0 8px 22px rgba(180, 67, 39, 0.13);
+    }
+
+    .nav-tab-active {
+      background-color: var(--terracotta);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(180, 67, 39, 0.28);
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-panel {
+      animation: modalIn 160ms ease-out;
+    }
+
+    @keyframes pulseBar {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+    .rec-bar {
+      animation: pulseBar 0.8s ease-in-out infinite;
+      transform-origin: center;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-[#b44327]/20 selection:text-[#182238]">
+  <div class="heritage-stripe w-full"></div>
+
+  <!-- Header with Official VIRASAT Pitch Logo & Interface Switcher -->
+  <header class="bg-[#f6f1e7]/95 backdrop-blur-md text-[#182238] shadow-sm border-b border-[#e2d8c5] sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-col gap-3">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <a href="#archive" onclick="switchView('archive'); return false;" class="flex items-center gap-3.5 group">
+          <div class="shrink-0 bg-[#fffdf9] border border-[#e2d8c5] rounded-2xl p-1.5 shadow-sm flex items-center justify-center group-hover:border-[#b44327]/50 transition">
+            <svg width="44" height="50" viewBox="0 0 120 136" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="VIRASAT Logo">
+              <path d="M60 4C29.072 4 4 28.848 4 59.5C4 92.8 60 132 60 132C60 132 116 92.8 116 59.5C116 28.848 90.928 4 60 4Z" fill="#B44327"/>
+              <path d="M27 42C35.5 31.5 47.2 25.5 60 25.5C72.8 25.5 84.5 31.5 93 42" stroke="#F6F1E7" stroke-width="5.2" stroke-linecap="round"/>
+              <path d="M35.5 50.5C42 42.8 50.6 38.5 60 38.5C69.4 38.5 78 42.8 84.5 50.5" stroke="#F6F1E7" stroke-width="5.2" stroke-linecap="round"/>
+              <path d="M44 59C48.3 54.1 53.9 51.5 60 51.5C66.1 51.5 71.7 54.1 76 59" stroke="#F6F1E7" stroke-width="5.2" stroke-linecap="round"/>
+              <path d="M60 56C60 56 66 63.5 66 69C66 73.2 63.2 76.5 60 76.5C56.8 76.5 54 73.2 54 69C54 63.5 60 56 60 56Z" fill="#D59B38"/>
+              <path d="M37 67L60 101L83 67" stroke="#F6F1E7" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <div>
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span class="font-display text-2xl font-extrabold tracking-[0.16em] text-[#182238]">VIRASAT</span>
+              <span class="text-[11px] font-semibold uppercase tracking-[0.15em] bg-[#b44327]/10 border border-[#b44327]/30 text-[#b44327] px-2.5 py-0.5 rounded-full">
+                Stories • Arts • Tradition
+              </span>
+            </div>
+            <p class="text-[#5c5346] text-xs sm:text-sm mt-0.5">
+              Living Cultural Heritage Archive — Jammu &amp; Kashmir, Punjab &amp; Himachal Pradesh
+            </p>
+          </div>
+        </a>
+
+        <div id="headerAuthArea" class="flex items-center gap-2.5 self-start sm:self-auto flex-wrap"></div>
+      </div>
+
+      <!-- Multi-Interface Navigation Bar -->
+      <nav aria-label="VIRASAT Interfaces" class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#e5dccb]">
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" data-view="archive" onclick="switchView('archive')" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">
+            📜 Archive Feed
+          </button>
+          <button type="button" data-view="gallery" onclick="switchView('gallery')" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">
+            🎙️ Audio &amp; Photo Gallery
+          </button>
+          <button type="button" data-view="atlas" onclick="switchView('atlas')" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">
+            🗺️ Dialect &amp; Heritage Atlas
+          </button>
+          <button type="button" data-view="studio" onclick="switchView('studio')" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">
+            ✍️ Contributor Studio
+          </button>
+        </div>
+        <div id="headerPulseStats" class="hidden md:flex items-center gap-3 text-xs text-[#5c5346]"></div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-7 flex-1 w-full">
+    <!-- ==================== INTERFACE 1: ARCHIVE FEED ==================== -->
+    <div id="view-archive" class="space-y-6">
+      <!-- State Selector Tabs -->
+      <section>
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-[#6e6456]">Select State Heritage Chapter</h2>
+          <span class="text-xs text-[#5c5346] bg-[#ebe3d3] border border-[#ddd1bc] px-2.5 py-1 rounded-full">
+            Phase 1: J&amp;K • Punjab • Himachal Pradesh
+          </span>
+        </div>
+        <div id="stateCards" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- Search, Sort & Dialect Chip -->
+      <section class="bg-[#fffdf9] border border-[#e5dccb] rounded-xl p-3.5 shadow-sm flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
+        <div class="flex-1 relative">
+          <span class="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 text-sm pointer-events-none">🔍</span>
+          <input id="archiveSearchInput" type="search" oninput="onSearchInput()" placeholder="Search folk tales, songs, dialects, translations, or contributors..."
+                 class="w-full border border-[#d9ceb8] bg-white rounded-lg pl-9 pr-3 py-2 text-sm focus:outline-none focus:border-[#b44327]" />
+        </div>
+        <div id="activeDialectChipWrap" class="hidden flex items-center gap-1.5 bg-[#b44327]/10 border border-[#b44327]/25 text-[#b44327] text-xs font-semibold px-3 py-1.5 rounded-lg">
+          <span id="activeDialectChipText"></span>
+          <button type="button" onclick="clearDialectFilter()" class="hover:text-[#182238] font-bold text-sm leading-none" title="Clear dialect filter">&times;</button>
+        </div>
+        <select id="archiveSortSelect" onchange="loadPosts()" class="border border-[#d9ceb8] rounded-lg px-3 py-2 text-sm bg-white text-[#182238] font-medium">
+          <option value="newest">Sort: Newest First</option>
+          <option value="appreciated">Sort: Most Appreciated</option>
+          <option value="discussed">Sort: Most Discussed</option>
+          <option value="oldest">Sort: Oldest First</option>
+        </select>
+      </section>
+
+      <!-- Culture Category Filter Bar -->
+      <section class="flex flex-wrap items-center gap-2" id="categoryBar"></section>
+
+      <!-- Community Feed -->
+      <section>
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h3 id="feedHeading" class="font-display text-xl sm:text-2xl font-bold text-[#182238]">Jammu &amp; Kashmir — Cultural Contributions</h3>
+          <span id="postCount" class="text-xs font-semibold text-[#5c5346] bg-[#ebe3d3] px-3 py-1 rounded-full">0 entries</span>
+        </div>
+
+        <div id="postsContainer" class="space-y-4"></div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden bg-[#fffdf9] border-2 border-dashed border-[#d9ceb8] rounded-2xl p-10 text-center">
+          <div class="mx-auto w-14 h-16 flex items-center justify-center mb-3">
+            <svg width="44" height="50" viewBox="0 0 120 136" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M60 4C29.072 4 4 28.848 4 59.5C4 92.8 60 132 60 132C60 132 116 92.8 116 59.5C116 28.848 90.928 4 60 4Z" fill="#B44327"/>
+              <path d="M27 42C35.5 31.5 47.2 25.5 60 25.5C72.8 25.5 84.5 31.5 93 42" stroke="#F6F1E7" stroke-width="5.2" stroke-linecap="round"/>
+              <path d="M35.5 50.5C42 42.8 50.6 38.5 60 38.5C69.4 38.5 78 42.8 84.5 50.5" stroke="#F6F1E7" stroke-width="5.2" stroke-linecap="round"/>
+              <path d="M44 59C48.3 54.1 53.9 51.5 60 51.5C66.1 51.5 71.7 54.1 76 59" stroke="#F6F1E7" stroke-width="5.2" stroke-linecap="round"/>
+              <path d="M60 56C60 56 66 63.5 66 69C66 73.2 63.2 76.5 60 76.5C56.8 76.5 54 73.2 54 69C54 63.5 60 56 60 56Z" fill="#D59B38"/>
+              <path d="M37 67L60 101L83 67" stroke="#F6F1E7" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h4 class="font-display text-lg font-bold text-[#182238]">No matching cultural entries found</h4>
+          <p class="text-[#5c5346] text-sm max-w-md mx-auto mt-1.5">
+            Try clearing your search or dialect filter, or contribute a new folk tale, song, photo, or voice recording.
+          </p>
+          <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
+            <button type="button" onclick="resetArchiveFilters()" class="border border-[#d9ceb8] hover:bg-[#ebe3d3] text-[#182238] text-sm font-medium px-4 py-2 rounded-lg transition">
+              Reset Filters
+            </button>
+            <button onclick="handleContributeClick()" id="emptyCtaBtn" class="bg-[#b44327] hover:bg-[#94341c] text-white text-sm font-semibold px-5 py-2 rounded-lg transition shadow-sm">
+              Sign In &amp; Be the First to Post
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== INTERFACE 2: AUDIO & PHOTO GALLERY ==================== -->
+    <div id="view-gallery" class="hidden space-y-6">
+      <section class="bg-[#fffdf9] border border-[#e5dccb] rounded-2xl p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4 shadow-sm">
+        <div>
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-[#182238]">Audio &amp; Photo Heritage Gallery</h2>
+          <p class="text-xs sm:text-sm text-[#5c5346] mt-0.5">
+            Listen to recorded folk songs and oral histories, and browse heritage photographs across all chapters.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="galleryStateFilter" onchange="loadGallery()" class="border border-[#d9ceb8] rounded-lg px-3 py-1.5 text-sm bg-white">
+            <option value="">All States</option>
+          </select>
+          <div class="flex bg-[#f6f1e7] p-1 rounded-lg text-xs font-semibold border border-[#e5dccb]">
+            <button type="button" data-media="any" onclick="setGalleryMediaType('any')" class="gallery-media-btn px-3 py-1 rounded-md bg-white text-[#182238] shadow-sm">All Media</button>
+            <button type="button" data-media="image" onclick="setGalleryMediaType('image')" class="gallery-media-btn px-3 py-1 rounded-md text-stone-600">Photos</button>
+            <button type="button" data-media="audio" onclick="setGalleryMediaType('audio')" class="gallery-media-btn px-3 py-1 rounded-md text-stone-600">Audio</button>
+          </div>
+          <button type="button" onclick="handleContributeClick()" class="bg-[#b44327] hover:bg-[#94341c] text-white text-xs font-semibold px-3.5 py-2 rounded-lg shadow-sm">
+            + Record / Upload
+          </button>
+        </div>
+      </section>
+
+      <div id="galleryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      <div id="galleryEmpty" class="hidden bg-[#fffdf9] border-2 border-dashed border-[#d9ceb8] rounded-2xl p-10 text-center">
+        <p class="font-display text-lg font-bold text-[#182238]">No photos or audio recordings match this filter yet</p>
+        <p class="text-xs text-[#5c5346] mt-1 max-w-md mx-auto">
+          Use the in-browser voice recorder or upload a heritage photo when contributing a story to feature it in this gallery.
+        </p>
+        <button type="button" onclick="handleContributeClick()" class="mt-4 bg-[#b44327] hover:bg-[#94341c] text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg shadow-sm">
+          🎙️ Record or Upload Media
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== INTERFACE 3: DIALECT & HERITAGE ATLAS ==================== -->
+    <div id="view-atlas" class="hidden space-y-6">
+      <section class="bg-[#fffdf9] border border-[#e5dccb] rounded-2xl p-5 shadow-sm">
+        <h2 class="font-display text-xl sm:text-2xl font-bold text-[#182238]">Regional Dialect &amp; Heritage Atlas</h2>
+        <p class="text-xs sm:text-sm text-[#5c5346] mt-0.5">
+          Explore living oral traditions by state, dialect, and cultural category. Click any dialect pill to jump directly to its stories.
+        </p>
+        <div id="atlasSummaryStats" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4"></div>
+      </section>
+
+      <section id="atlasStatesGrid" class="grid grid-cols-1 lg:grid-cols-3 gap-4"></section>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <section class="lg:col-span-2 bg-[#fffdf9] border border-[#e5dccb] rounded-2xl p-5 shadow-sm">
+          <h3 class="font-display text-base font-bold text-[#182238] mb-3">Entries by Cultural Category</h3>
+          <div id="atlasCategoryBars" class="space-y-3"></div>
+        </section>
+
+        <section class="bg-[#fffdf9] border border-[#e5dccb] rounded-2xl p-5 shadow-sm">
+          <h3 class="font-display text-base font-bold text-[#182238] mb-3">Community Keepers Spotlight</h3>
+          <div id="atlasContributorsList" class="space-y-2.5"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ==================== INTERFACE 4: CONTRIBUTOR STUDIO ==================== -->
+    <div id="view-studio" class="hidden space-y-6">
+      <section class="bg-[#fffdf9] border border-[#e5dccb] rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 shadow-sm">
+        <div>
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-[#182238]">Contributor Studio</h2>
+          <p class="text-xs sm:text-sm text-[#5c5346] mt-0.5">
+            Edit or delete your published cultural entries, track community appreciations, and revisit saved bookmarks.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <div class="flex bg-[#f6f1e7] p-1 rounded-lg text-xs font-semibold border border-[#e5dccb] shrink-0">
+            <button type="button" id="studioTabMine" onclick="setStudioTab('mine')" class="px-3 py-1.5 rounded-md bg-white text-[#182238] shadow-sm whitespace-nowrap">My Stories</button>
+            <button type="button" id="studioTabBookmarks" onclick="setStudioTab('bookmarks')" class="px-3 py-1.5 rounded-md text-stone-600 whitespace-nowrap">Saved Bookmarks</button>
+          </div>
+          <button type="button" onclick="handleContributeClick()" class="bg-[#b44327] hover:bg-[#94341c] text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg shadow-sm whitespace-nowrap shrink-0">
+            + New Story
+          </button>
+        </div>
+      </section>
+
+      <div id="studioStatsRow" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+      <div id="studioContent" class="space-y-4"></div>
+    </div>
+  </main>
+
+  <footer class="border-t border-[#e2d8c5] bg-[#fffdf9]/70 mt-10">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#5c5346]">
+      <span><strong class="font-display text-[#182238] tracking-wider">VIRASAT</strong> — Preserving Oral Histories, Dialects &amp; Living Traditions</span>
+      <span>Phase 1 Chapters: Jammu &amp; Kashmir • Punjab • Himachal Pradesh</span>
+    </div>
+  </footer>
+
+  <!-- Sign In / Sign Up Modal -->
+  <div id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle" onclick="handleBackdropClick(event, closeAuthModal)" class="fixed inset-0 bg-black/50 backdrop-blur-[1px] hidden items-center justify-center p-4 z-50">
+    <div class="modal-panel bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-[#e5dccb]">
+      <div class="flex items-center justify-between border-b border-stone-200 pb-3 mb-4">
+        <div class="flex items-center gap-2.5">
+          <svg width="24" height="28" viewBox="0 0 120 136" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M60 4C29.072 4 4 28.848 4 59.5C4 92.8 60 132 60 132C60 132 116 92.8 116 59.5C116 28.848 90.928 4 60 4Z" fill="#B44327"/>
+            <path d="M27 42C35.5 31.5 47.2 25.5 60 25.5C72.8 25.5 84.5 31.5 93 42" stroke="#F6F1E7" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M35.5 50.5C42 42.8 50.6 38.5 60 38.5C69.4 38.5 78 42.8 84.5 50.5" stroke="#F6F1E7" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M44 59C48.3 54.1 53.9 51.5 60 51.5C66.1 51.5 71.7 54.1 76 59" stroke="#F6F1E7" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M60 56C60 56 66 63.5 66 69C66 73.2 63.2 76.5 60 76.5C56.8 76.5 54 73.2 54 69C54 63.5 60 56 60 56Z" fill="#D59B38"/>
+            <path d="M37 67L60 101L83 67" stroke="#F6F1E7" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h3 id="authModalTitle" class="font-display text-lg font-bold text-[#182238]">Sign In to VIRASAT</h3>
+        </div>
+        <button type="button" onclick="closeAuthModal()" class="text-stone-400 hover:text-stone-700 text-2xl font-bold leading-none">&times;</button>
+      </div>
+
+      <p class="text-xs text-stone-600 mb-4">
+        Anyone can browse state chapters freely. Sign in to publish stories, record oral histories, add dialect notes, or sync bookmarks.
+      </p>
+
+      <div class="flex gap-2 mb-4 bg-[#f6f1e7] p-1 rounded-lg">
+        <button type="button" id="tabSignIn" onclick="switchAuthMode('signin')" class="flex-1 py-1.5 text-xs font-semibold rounded-md bg-white text-[#182238] shadow-sm">Sign In</button>
+        <button type="button" id="tabSignUp" onclick="switchAuthMode('signup')" class="flex-1 py-1.5 text-xs font-semibold rounded-md text-stone-600">Create Account</button>
+      </div>
+
+      <form id="authForm" onsubmit="submitAuth(event)" class="space-y-3.5">
+        <div id="authNameWrap" class="hidden">
+          <label class="block text-xs font-semibold uppercase text-stone-600 mb-1">Full Name *</label>
+          <input id="authName" type="text" placeholder="e.g., Sonia Thakur / Mehak Katoch" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#b44327]" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase text-stone-600 mb-1">Email Address *</label>
+          <input id="authEmail" type="email" required placeholder="you@example.com" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#b44327]" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase text-stone-600 mb-1">Password *</label>
+          <div class="relative">
+            <input id="authPassword" type="password" required minlength="4" placeholder="Enter password (min 4 chars)" class="w-full border border-stone-300 rounded-lg pl-3 pr-16 py-2 text-sm focus:outline-none focus:border-[#b44327]" />
+            <button type="button" onclick="togglePasswordVisibility()" id="togglePwdBtn" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-stone-500 hover:text-[#182238]">Show</button>
+          </div>
+        </div>
+        <p id="authError" class="text-xs text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2 hidden"></p>
+        <button type="submit" id="authSubmitBtn" class="w-full py-2.5 text-sm font-semibold bg-[#b44327] hover:bg-[#94341c] text-white rounded-lg shadow transition">
+          Sign In
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Create / Edit Contribution Modal -->
+  <div id="postModal" role="dialog" aria-modal="true" aria-labelledby="postModalTitle" onclick="handleBackdropClick(event, closePostModal)" class="fixed inset-0 bg-black/50 backdrop-blur-[1px] hidden items-center justify-center p-4 z-50">
+    <div class="modal-panel bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl max-h-[92vh] overflow-y-auto border border-[#e5dccb]">
+      <div class="flex items-center justify-between border-b border-stone-200 pb-3 mb-4">
+        <div>
+          <h3 id="postModalTitle" class="font-display text-lg font-bold text-[#182238]">Post to State Cultural Archive</h3>
+          <p id="postingAsLabel" class="text-xs text-stone-500"></p>
+        </div>
+        <button type="button" onclick="closePostModal()" class="text-stone-400 hover:text-stone-700 text-2xl font-bold leading-none">&times;</button>
+      </div>
+
+      <form id="postForm" onsubmit="submitPost(event)" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold uppercase text-stone-600 mb-1">State *</label>
+            <select id="formState" onchange="updateDialectHints()" required class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:border-[#b44327]">
+              <option value="jammu-kashmir">Jammu &amp; Kashmir</option>
+              <option value="punjab">Punjab</option>
+              <option value="himachal-pradesh">Himachal Pradesh</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase text-stone-600 mb-1">Cultural Category *</label>
+            <select id="formCategory" required class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:border-[#b44327]"></select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold uppercase text-stone-600 mb-1">Dialect / Sub-Region</label>
+          <input id="formDialect" type="text" placeholder="e.g., Dogri, Kashmiri, Majhi, Kangri" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#b44327]" />
+          <div id="dialectChipsSuggest" class="flex flex-wrap gap-1.5 mt-1.5"></div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold uppercase text-stone-600 mb-1">Title of Story / Song / Tradition *</label>
+          <input id="formTitle" type="text" required minlength="2" maxlength="200" placeholder="Enter a descriptive cultural title" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#b44327]" />
+        </div>
+
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+            <label class="block text-xs font-semibold uppercase text-stone-600">Cultural Text (Type or Speak) *</label>
+            <div class="flex items-center gap-2">
+              <select id="speechLang" class="text-xs border border-stone-300 rounded px-2 py-1 bg-white">
+                <option value="hi-IN">Hindi / Pahari / Dogri (hi-IN)</option>
+                <option value="pa-IN">Punjabi (pa-IN)</option>
+                <option value="en-IN">English (en-IN)</option>
+              </select>
+              <button type="button" onclick="toggleVoiceDictation()" id="voiceBtn"
+                      class="text-xs bg-[#b44327] hover:bg-[#94341c] text-white font-semibold px-3 py-1 rounded-full transition">
+                🗣️ Dictate Text
+              </button>
+            </div>
+          </div>
+          <textarea id="formStory" rows="5" required minlength="5" placeholder="Tap 'Dictate Text' to transcribe with your voice, or type your folk tale, song lyrics, or oral tradition..." class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#b44327]"></textarea>
+          <p id="voiceStatus" class="text-[11px] text-[#b44327] mt-1 hidden"></p>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="block text-xs font-semibold uppercase text-stone-600">English Translation / Cultural Context (Optional)</label>
+            <button type="button" onclick="autoTranslate()" id="aiTranslateBtn" class="text-xs text-[#b44327] hover:underline font-semibold">
+              ✨ Auto-Translate with AI
+            </button>
+          </div>
+          <textarea id="formTranslation" rows="2" placeholder="Optional translation or cultural background..." class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#b44327]"></textarea>
+          <p id="aiTranslateNote" class="text-[11px] text-[#5c5346] bg-[#faf7f2] border border-[#e5dccb] rounded-lg px-2.5 py-1.5 mt-1.5 hidden"></p>
+        </div>
+
+        <!-- Media: Photo Upload + In-Browser Voice Recorder / Audio Upload -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="border border-[#e5dccb] rounded-xl p-3 bg-[#faf7f2]">
+            <label class="block text-xs font-semibold uppercase text-stone-600 mb-1.5">📷 Heritage Photo (Optional)</label>
+            <input id="formImage" type="file" accept="image/*" onchange="handleImageUpload(event)" class="w-full text-xs text-stone-600" />
+            <div id="newImagePreviewWrap" class="hidden mt-2">
+              <img id="newImagePreview" src="" alt="New photo preview" class="h-24 w-full object-cover rounded-lg border border-stone-200" />
+              <button type="button" onclick="clearNewImage()" class="text-[11px] text-red-700 hover:underline mt-1">Clear selected photo</button>
+            </div>
+            <div id="existingImageWrap" class="hidden mt-2 bg-white border border-[#e5dccb] rounded-lg p-2">
+              <img id="existingImagePreview" src="" alt="Current photo" class="h-20 w-full object-cover rounded mb-1.5" />
+              <label class="flex items-center gap-1.5 text-xs text-red-700 cursor-pointer">
+                <input id="removeImageCheck" type="checkbox" /> Remove current photo
+              </label>
+            </div>
+          </div>
+
+          <div class="border border-[#e5dccb] rounded-xl p-3 bg-[#faf7f2]">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <label class="block text-xs font-semibold uppercase text-stone-600">🎙️ Oral Audio (Optional)</label>
+              <button type="button" onclick="toggleAudioRecorder()" id="recordAudioBtn"
+                      class="text-[11px] bg-[#182238] hover:bg-[#273553] text-white font-semibold px-2.5 py-1 rounded-full transition">
+                ● Record Voice
+              </button>
+            </div>
+
+            <div id="recorderActiveBox" class="hidden mb-2 bg-red-50 border border-red-200 rounded-lg px-2.5 py-2 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-red-600 animate-ping"></span>
+                <span class="text-xs font-semibold text-red-700">Recording <span id="recorderTimer">00:00</span></span>
+              </div>
+              <div class="flex items-center gap-0.5 h-4">
+                <span class="rec-bar w-1 h-full bg-red-500 rounded"></span>
+                <span class="rec-bar w-1 h-full bg-red-500 rounded" style="animation-delay: 0.15s"></span>
+                <span class="rec-bar w-1 h-full bg-red-500 rounded" style="animation-delay: 0.3s"></span>
+                <span class="rec-bar w-1 h-full bg-red-500 rounded" style="animation-delay: 0.45s"></span>
+              </div>
+            </div>
+
+            <input id="formAudio" type="file" accept="audio/*" onchange="handleAudioUpload(event)" class="w-full text-xs text-stone-600" />
+            <div id="newAudioPreviewWrap" class="hidden mt-2">
+              <audio id="newAudioPreview" controls src="" class="w-full h-8"></audio>
+              <button type="button" onclick="clearNewAudio()" class="text-[11px] text-red-700 hover:underline mt-1">Clear recorded/selected audio</button>
+            </div>
+            <div id="existingAudioWrap" class="hidden mt-2 bg-white border border-[#e5dccb] rounded-lg p-2">
+              <audio id="existingAudioPreview" controls src="" class="w-full h-8 mb-1.5"></audio>
+              <label class="flex items-center gap-1.5 text-xs text-red-700 cursor-pointer">
+                <input id="removeAudioCheck" type="checkbox" /> Remove current audio
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <p id="postError" class="text-xs text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2 hidden"></p>
+
+        <div class="flex justify-end gap-3 pt-2 border-t border-stone-100">
+          <button type="button" onclick="closePostModal()" class="px-4 py-2 text-sm text-stone-600 hover:bg-stone-100 rounded-lg">Cancel</button>
+          <button type="submit" id="postSubmitBtn" class="px-5 py-2 text-sm font-semibold bg-[#b44327] hover:bg-[#94341c] text-white rounded-lg shadow transition">Publish to Archive</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="deleteModal" role="dialog" aria-modal="true" onclick="handleBackdropClick(event, closeDeleteModal)" class="fixed inset-0 bg-black/50 backdrop-blur-[1px] hidden items-center justify-center p-4 z-50">
+    <div class="modal-panel bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-[#e5dccb]">
+      <h3 class="font-display text-lg font-bold text-[#182238]">Delete Story Entry?</h3>
+      <p class="text-sm text-[#5c5346] mt-2">
+        Are you sure you want to permanently delete <strong id="deleteTargetTitle" class="text-[#182238]"></strong>? This action cannot be undone.
+      </p>
+      <p id="deleteError" class="text-xs text-red-600 mt-2 hidden"></p>
+      <div class="flex justify-end gap-3 mt-5">
+        <button type="button" onclick="closeDeleteModal()" class="px-4 py-2 text-sm text-stone-600 hover:bg-stone-100 rounded-lg">Cancel</button>
+        <button type="button" id="confirmDeleteBtn" onclick="confirmDeletePost()" class="px-4 py-2 text-sm font-semibold bg-red-600 hover:bg-red-700 text-white rounded-lg shadow">Delete Permanently</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full Story Reader + Community Notes Modal -->
+  <div id="readerModal" role="dialog" aria-modal="true" aria-labelledby="readerTitle" onclick="handleBackdropClick(event, closeReaderModal)" class="fixed inset-0 bg-black/60 backdrop-blur-[1px] hidden items-center justify-center p-4 z-50">
+    <div class="modal-panel bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto border border-[#e5dccb]">
+      <div class="flex items-start justify-between gap-4 border-b border-stone-200 pb-3 mb-4">
+        <div>
+          <div id="readerBadges" class="flex flex-wrap items-center gap-2 text-xs mb-1.5"></div>
+          <h3 id="readerTitle" class="font-display text-xl sm:text-2xl font-bold text-[#182238]"></h3>
+        </div>
+        <button type="button" onclick="closeReaderModal()" class="text-stone-400 hover:text-stone-700 text-2xl font-bold leading-none">&times;</button>
+      </div>
+      <div id="readerBody" class="space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <script>
+    const API_BASE =
+  window.location.port === "5500" || window.location.protocol === "file:"
+    ? "http://127.0.0.1:8000"
+    : "";
+
+const _origFetch = window.fetch;
+window.fetch = (url, opts) =>
+  _origFetch(
+    typeof url === "string" && url.startsWith("/api/") ? API_BASE + url : url,
+    opts
+  );
+
+    let statesList = [];
+    let categoriesList = [];
+    let archiveStats = {
+      total_posts: 0, by_state: {}, by_category: {}, dialects: {},
+      photo_count: 0, audio_count: 0, total_appreciations: 0, total_comments: 0, top_contributors: []
+    };
+
+    let activeView = 'archive';
+    let selectedState = 'jammu-kashmir';
+    let selectedCategory = '';
+    let selectedDialectFilter = '';
+    let searchQuery = '';
+    let searchDebounceTimer = null;
+
+    let galleryMediaType = 'any';
+    let studioTab = 'mine';
+
+    let authMode = 'signin';
+    let openPostAfterAuth = false;
+
+    let editingPostId = null;
+    let deletingPostId = null;
+    let activeReaderPostId = null;
+    let uploadedImageDataUrl = '';
+    let uploadedAudioDataUrl = '';
+    let pendingReads = 0;
+
+    let postsIndex = {};
+    let speakingPostId = null;
+
+    // Persistent client ID so guest appreciation toggles cleanly per browser
+    let clientId = localStorage.getItem('virasat_client_id');
+    if (!clientId) {
+      clientId = 'c_' + Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
+      localStorage.setItem('virasat_client_id', clientId);
+    }
+
+    let authToken = localStorage.getItem('virasat_token') || '';
+    let currentUser = null;
+    try {
+      currentUser = JSON.parse(localStorage.getItem('virasat_user') || 'null');
+    } catch (e) {
+      localStorage.removeItem('virasat_user');
+    }
+
+    // ==================== TOAST NOTIFICATIONS ====================
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const tone = type === 'error'
+        ? 'bg-red-700 text-white'
+        : type === 'success'
+          ? 'bg-[#2d6a4f] text-white'
+          : 'bg-[#182238] text-white';
+      toast.className = `pointer-events-auto ${tone} text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg flex items-center justify-between gap-3 transition-all duration-200`;
+      toast.innerHTML = `<span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(6px)';
+        setTimeout(() => toast.remove(), 220);
+      }, 3200);
+    }
+
+    // ==================== GUEST BOOKMARK IDS (NO STALE SNAPSHOTS) ====================
+    function getGuestBookmarkIds() {
+      try {
+        const raw = JSON.parse(localStorage.getItem('virasat_bookmark_ids') || '[]');
+        return Array.isArray(raw) ? raw : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function isPostBookmarked(postId) {
+      const post = postsIndex[postId];
+      if (currentUser && authToken) {
+        return Boolean(post && post.bookmarked);
+      }
+      return getGuestBookmarkIds().includes(postId);
+    }
+
+    async function toggleBookmark(postId) {
+      if (currentUser && authToken) {
+        try {
+          const res = await fetch(`/api/bookmarks/${encodeURIComponent(postId)}`, {
+            method: 'POST',
+            headers: authHeaders(),
+          });
+          if (res.status === 401) {
+            signOut(true);
+            return;
+          }
+          if (res.ok) {
+            const data = await res.json();
+            if (postsIndex[postId]) postsIndex[postId].bookmarked = data.bookmarked;
+            showToast(data.bookmarked ? 'Saved to your Contributor Studio bookmarks.' : 'Removed from bookmarks.', 'success');
+            if (activeView === 'studio' && studioTab === 'bookmarks') {
+              await loadStudio();
+            } else {
+              updateCardBookmarkUI(postId, data.bookmarked);
+            }
+            if (activeReaderPostId === postId) openReaderModal(postId);
+          }
+        } catch (e) {
+          showToast('Could not update bookmark.', 'error');
+        }
+        return;
+      }
+
+      const ids = getGuestBookmarkIds();
+      const idx = ids.indexOf(postId);
+      let savedNow = false;
+      if (idx >= 0) {
+        ids.splice(idx, 1);
+      } else {
+        ids.unshift(postId);
+        savedNow = true;
+      }
+      localStorage.setItem('virasat_bookmark_ids', JSON.stringify(ids));
+      showToast(savedNow ? 'Saved locally. Sign in to sync across devices.' : 'Removed from saved stories.', 'success');
+      if (activeView === 'studio' && studioTab === 'bookmarks') {
+        await loadStudio();
+      } else {
+        updateCardBookmarkUI(postId, savedNow);
+      }
+      if (activeReaderPostId === postId) openReaderModal(postId);
+    }
+
+    function updateCardBookmarkUI(postId, saved) {
+      document.querySelectorAll(`[data-bookmark-btn="${CSS.escape(postId)}"]`).forEach(btn => {
+        btn.textContent = saved ? '★ Saved' : '☆ Save';
+        btn.className = `px-2.5 py-1 rounded-lg border text-xs font-medium transition ${
+          saved
+            ? 'bg-[#D59B38]/15 text-[#8a5d14] border-[#D59B38]/50'
+            : 'border-[#e5dccb] text-stone-600 hover:bg-[#f6f1e7]'
+        }`;
+      });
+    }
+
+    function apiHeaders(includeJson = false) {
+      const h = { 'X-Client-Id': clientId };
+      if (authToken) h['Authorization'] = `Bearer ${authToken}`;
+      if (includeJson) h['Content-Type'] = 'application/json';
+      return h;
+    }
+
+    function authHeaders() {
+      return apiHeaders(false);
+    }
+
+    // ==================== INITIALIZATION & ROUTING ====================
+    async function init() {
+      renderAuthHeader();
+      if (authToken) {
+        try {
+          const meRes = await fetch('/api/auth/me', { headers: authHeaders() });
+          if (meRes.ok) {
+            const meData = await meRes.json();
+            currentUser = meData.user;
+            localStorage.setItem('virasat_user', JSON.stringify(currentUser));
+          } else {
+            signOut(false);
+          }
+        } catch (e) {
+          console.error('Auth check failed:', e);
+        }
+      }
+      renderAuthHeader();
+
+      try {
+        let statesRes = null;
+        let statsRes = null;
+        for (let attempt = 0; attempt < 2; attempt++) {
+          try {
+            [statesRes, statsRes] = await Promise.all([
+              fetch('/api/states'),
+              fetch('/api/stats'),
+            ]);
+            if (statesRes.ok) break;
+          } catch (fetchErr) {
+            if (attempt === 1) throw fetchErr;
+            await new Promise(r => setTimeout(r, 350));
+          }
+        }
+        if (!statesRes || !statesRes.ok) throw new Error('Failed to load states');
+        const data = await statesRes.json();
+        statesList = data.states || [];
+        categoriesList = data.categories || [];
+        if (statsRes && statsRes.ok) {
+          archiveStats = await statsRes.json();
+        }
+
+        populateFormOptions();
+        populateGalleryStateFilter();
+        renderStateCards();
+        renderCategories();
+        renderHeaderPulse();
+
+        const hash = window.location.hash.replace('#', '');
+        if (hash.startsWith('story=')) {
+          const storyId = decodeURIComponent(hash.slice(6));
+          await switchView('archive', false);
+          await openStoryById(storyId);
+        } else {
+          const validViews = ['archive', 'gallery', 'atlas', 'studio'];
+          await switchView(validViews.includes(hash) ? hash : 'archive', false);
+        }
+      } catch (e) {
+        console.error('Initialization error:', e);
+        document.getElementById('postsContainer').innerHTML = `
+          <div class="text-sm text-red-700 bg-white border border-red-200 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+            <span>Unable to connect to the VIRASAT server (${escapeHtml(e && e.message ? e.message : 'Network error')}). Please make sure the FastAPI backend is running.</span>
+            <button type="button" onclick="init()" class="bg-[#b44327] hover:bg-[#94341c] text-white text-xs font-semibold px-3.5 py-1.5 rounded-lg">
+              Retry Connection
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeReaderModal();
+        closeDeleteModal();
+        closePostModal();
+        closeAuthModal();
+      }
+    });
+
+    function handleBackdropClick(e, closeFn) {
+      if (e.target === e.currentTarget) closeFn();
+    }
+
+    async function refreshStats() {
+      try {
+        const res = await fetch('/api/stats');
+        if (res.ok) {
+          archiveStats = await res.json();
+          renderStateCards();
+          renderHeaderPulse();
+        }
+      } catch (e) {}
+    }
+
+    function renderHeaderPulse() {
+      const el = document.getElementById('headerPulseStats');
+      if (!el) return;
+      const dialectCount = Object.keys(archiveStats.dialects || {}).length;
+      el.innerHTML = `
+        <span>📜 <strong>${archiveStats.total_posts || 0}</strong> entries</span>
+        <span>•</span>
+        <span>🗣️ <strong>${dialectCount}</strong> dialects</span>
+        <span>•</span>
+        <span>❤️ <strong>${archiveStats.total_appreciations || 0}</strong> appreciations</span>
+      `;
+    }
+
+    async function switchView(viewName, updateHash = true) {
+      activeView = viewName;
+      if (updateHash) {
+        window.location.hash = viewName;
+      }
+
+      ['archive', 'gallery', 'atlas', 'studio'].forEach(v => {
+        document.getElementById(`view-${v}`).classList.toggle('hidden', v !== viewName);
+      });
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const isActive = btn.dataset.view === viewName;
+        btn.className = `nav-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition ${
+          isActive
+            ? 'nav-tab-active'
+            : 'bg-white border border-[#e2d8c5] text-[#182238] hover:bg-[#ebe3d3]'
+        }`;
+      });
+
+      await refreshCurrentView();
+    }
+
+    async function refreshCurrentView() {
+      await refreshStats();
+      if (activeView === 'archive') {
+        await loadPosts();
+      } else if (activeView === 'gallery') {
+        await loadGallery();
+      } else if (activeView === 'atlas') {
+        renderAtlas();
+      } else if (activeView === 'studio') {
+        await loadStudio();
+      }
+    }
+
+    // ==================== AUTH ====================
+    function renderAuthHeader() {
+      const area = document.getElementById('headerAuthArea');
+      const emptyBtn = document.getElementById('emptyCtaBtn');
+      if (currentUser && authToken) {
+        area.innerHTML = `
+          <span class="text-xs bg-white border border-[#d9ceb8] text-[#182238] px-3 py-1.5 rounded-lg shadow-xs">
+            Signed in as <strong>${escapeHtml(currentUser.name)}</strong>
+          </span>
+          <button onclick="openPostModal()" class="bg-[#b44327] hover:bg-[#94341c] text-white font-semibold px-4 py-2 rounded-lg text-sm shadow-sm transition">
+            + Contribute Entry
+          </button>
+          <button onclick="signOut(true)" class="text-xs text-[#5c5346] hover:text-[#182238] underline px-1">
+            Sign Out
+          </button>
+        `;
+        if (emptyBtn) emptyBtn.textContent = 'Be the First to Post in This State';
+      } else {
+        area.innerHTML = `
+          <button onclick="openAuthModal(false)" class="border border-[#182238]/30 bg-white/60 hover:bg-[#ebe3d3] text-[#182238] font-medium px-4 py-2 rounded-lg text-sm transition">
+            Sign In
+          </button>
+          <button onclick="handleContributeClick()" class="bg-[#b44327] hover:bg-[#94341c] text-white font-semibold px-4 py-2 rounded-lg text-sm shadow-sm transition">
+            Sign In to Post
+          </button>
+        `;
+        if (emptyBtn) emptyBtn.textContent = 'Sign In & Be the First to Post';
+      }
+    }
+
+    function handleContributeClick(prefillState = null, prefillDialect = null) {
+      if (currentUser && authToken) {
+        openPostModal(null, prefillState, prefillDialect);
+      } else {
+        openAuthModal(true);
+      }
+    }
+
+    function openAuthModal(redirectToPost = false) {
+      openPostAfterAuth = redirectToPost;
+      document.getElementById('authError').classList.add('hidden');
+      switchAuthMode('signin');
+      document.getElementById('authModal').classList.remove('hidden');
+      document.getElementById('authModal').classList.add('flex');
+    }
+
+    function closeAuthModal() {
+      document.getElementById('authModal').classList.add('hidden');
+      document.getElementById('authModal').classList.remove('flex');
+    }
+
+    function togglePasswordVisibility() {
+      const input = document.getElementById('authPassword');
+      const btn = document.getElementById('togglePwdBtn');
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      btn.textContent = show ? 'Hide' : 'Show';
+    }
+
+    function switchAuthMode(mode) {
+      authMode = mode;
+      const isSignUp = mode === 'signup';
+      document.getElementById('authNameWrap').classList.toggle('hidden', !isSignUp);
+      document.getElementById('authName').required = isSignUp;
+      document.getElementById('authModalTitle').textContent = isSignUp ? 'Create Contributor Account' : 'Sign In to VIRASAT';
+      document.getElementById('authSubmitBtn').textContent = isSignUp ? 'Create Account & Continue' : 'Sign In';
+
+      document.getElementById('tabSignIn').className = isSignUp
+        ? 'flex-1 py-1.5 text-xs font-semibold rounded-md text-stone-600'
+        : 'flex-1 py-1.5 text-xs font-semibold rounded-md bg-white text-[#182238] shadow-sm';
+      document.getElementById('tabSignUp').className = isSignUp
+        ? 'flex-1 py-1.5 text-xs font-semibold rounded-md bg-white text-[#182238] shadow-sm'
+        : 'flex-1 py-1.5 text-xs font-semibold rounded-md text-stone-600';
+    }
+
+    async function submitAuth(e) {
+      e.preventDefault();
+      const errEl = document.getElementById('authError');
+      errEl.classList.add('hidden');
+
+      const endpoint = authMode === 'signup' ? '/api/auth/signup' : '/api/auth/signin';
+      const payload = {
+        email: document.getElementById('authEmail').value.trim(),
+        password: document.getElementById('authPassword').value,
+      };
+      if (authMode === 'signup') {
+        payload.name = document.getElementById('authName').value.trim();
+      }
+
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+          errEl.textContent = data.detail || 'Authentication failed.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+
+        authToken = data.token;
+        currentUser = data.user;
+        localStorage.setItem('virasat_token', authToken);
+        localStorage.setItem('virasat_user', JSON.stringify(currentUser));
+
+        document.getElementById('authForm').reset();
+        closeAuthModal();
+        renderAuthHeader();
+        showToast(`Welcome, ${currentUser.name}!`, 'success');
+        await refreshCurrentView();
+
+        if (openPostAfterAuth) {
+          openPostAfterAuth = false;
+          openPostModal();
+        }
+      } catch (err) {
+        errEl.textContent = 'Network error. Please try again.';
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    function signOut(rerender = true) {
+      authToken = '';
+      currentUser = null;
+      localStorage.removeItem('virasat_token');
+      localStorage.removeItem('virasat_user');
+      if (rerender) {
+        renderAuthHeader();
+        showToast('Signed out.', 'info');
+        refreshCurrentView();
+      }
+    }
+
+    // ==================== STATE & CATEGORY RENDERERS ====================
+    function getStateName(slug) {
+      const st = statesList.find(s => s.slug === slug);
+      return st ? st.name : slug;
+    }
+
+    function renderStateCards() {
+      const container = document.getElementById('stateCards');
+      container.innerHTML = statesList.map(st => {
+        const active = st.slug === selectedState;
+        const count = (archiveStats.by_state && archiveStats.by_state[st.slug]) || 0;
+        const accent = st.accent || '#b44327';
+        return `
+          <div onclick="selectState('${escapeAttr(st.slug)}')"
+               class="cursor-pointer rounded-2xl border-2 p-4 transition bg-[#fffdf9] relative overflow-hidden ${active ? 'state-card-active' : 'border-[#e5dccb] hover:border-[#b44327]/55'}">
+            <div class="absolute top-0 left-0 right-0 h-1" style="background-color: ${escapeAttr(accent)}"></div>
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <h3 class="font-display font-bold text-lg text-[#182238]">${escapeHtml(st.name)}</h3>
+              <span class="text-xs font-semibold ${active ? 'text-[#b44327] bg-[#b44327]/10' : 'text-[#5c5346] bg-[#f6f1e7]'} px-2.5 py-0.5 rounded-full">
+                ${count} ${count === 1 ? 'entry' : 'entries'}
+              </span>
+            </div>
+            <p class="text-xs text-[#5c5346] mt-1.5 leading-relaxed">${escapeHtml(st.tagline)}</p>
+            <div class="mt-3 flex flex-wrap gap-1.5">
+              ${st.dialects.slice(0, 4).map(d => `
+                <button type="button" onclick="event.stopPropagation(); jumpToDialect('${escapeAttr(st.slug)}', '${escapeAttr(d)}')"
+                        class="text-[11px] bg-[#f6f1e7] hover:bg-[#b44327] hover:text-white text-[#4a4236] px-2 py-0.5 rounded-md transition">
+                  ${escapeHtml(d)}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderCategories() {
+      const bar = document.getElementById('categoryBar');
+      bar.innerHTML = '';
+
+      const allBtn = document.createElement('button');
+      allBtn.type = 'button';
+      allBtn.textContent = 'All Cultural Traditions';
+      allBtn.className = `px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition ${
+        selectedCategory === ''
+          ? 'bg-[#182238] text-white shadow-sm'
+          : 'bg-[#fffdf9] border border-[#d9ceb8] text-[#182238] hover:bg-[#ebe3d3]'
+      }`;
+      allBtn.addEventListener('click', () => selectCategory(''));
+      bar.appendChild(allBtn);
+
+      categoriesList.forEach(cat => {
+        const active = selectedCategory === cat;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = cat;
+        btn.className = `px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition ${
+          active
+            ? 'bg-[#182238] text-white shadow-sm'
+            : 'bg-[#fffdf9] border border-[#d9ceb8] text-[#182238] hover:bg-[#ebe3d3]'
+        }`;
+        btn.addEventListener('click', () => selectCategory(cat));
+        bar.appendChild(btn);
+      });
+    }
+
+    function populateFormOptions() {
+      const catSelect = document.getElementById('formCategory');
+      catSelect.innerHTML = categoriesList.map(c => `<option value="${escapeAttr(c)}">${escapeHtml(c)}</option>`).join('');
+      updateDialectHints();
+    }
+
+    function populateGalleryStateFilter() {
+      const sel = document.getElementById('galleryStateFilter');
+      sel.innerHTML = '<option value="">All States</option>' +
+        statesList.map(s => `<option value="${escapeAttr(s.slug)}">${escapeHtml(s.name)}</option>`).join('');
+    }
+
+    function updateDialectHints() {
+      const slug = document.getElementById('formState').value;
+      const st = statesList.find(s => s.slug === slug);
+      const wrap = document.getElementById('dialectChipsSuggest');
+      if (!st) {
+        wrap.innerHTML = '';
+        return;
+      }
+      wrap.innerHTML = '<span class="text-[11px] text-stone-500 self-center mr-1">Quick pick:</span>' +
+        st.dialects.map(d => `
+          <button type="button" onclick="document.getElementById('formDialect').value='${escapeAttr(d)}'"
+                  class="text-[11px] bg-[#f6f1e7] hover:bg-[#b44327]/15 hover:text-[#b44327] text-[#4a4236] border border-[#e5dccb] px-2 py-0.5 rounded-full transition">
+            ${escapeHtml(d)}
+          </button>
+        `).join('');
+    }
+
+    async function selectState(slug) {
+      selectedState = slug;
+      renderStateCards();
+      await loadPosts();
+    }
+
+    async function selectCategory(cat) {
+      selectedCategory = cat;
+      renderCategories();
+      await loadPosts();
+    }
+
+    function onSearchInput() {
+      searchQuery = document.getElementById('archiveSearchInput').value.trim();
+      clearTimeout(searchDebounceTimer);
+      searchDebounceTimer = setTimeout(() => loadPosts(), 220);
+    }
+
+    function clearDialectFilter() {
+      selectedDialectFilter = '';
+      document.getElementById('activeDialectChipWrap').classList.add('hidden');
+      loadPosts();
+    }
+
+    function resetArchiveFilters() {
+      selectedCategory = '';
+      selectedDialectFilter = '';
+      searchQuery = '';
+      document.getElementById('archiveSearchInput').value = '';
+      document.getElementById('activeDialectChipWrap').classList.add('hidden');
+      renderCategories();
+      loadPosts();
+    }
+
+    function isSafeMediaDataUrl(url, prefix) {
+      return typeof url === 'string' && url.startsWith(prefix);
+    }
+
+    function indexPosts(posts) {
+      posts.forEach(p => {
+        if (p && p.id) postsIndex[p.id] = p;
+      });
+    }
+
+    // ==================== STORY CARD RENDERING ====================
+    function renderPostCard(p, showStateBadge = false) {
+      const safeImg = isSafeMediaDataUrl(p.image_data_url, 'data:image/') ? p.image_data_url : '';
+      const safeAudio = isSafeMediaDataUrl(p.audio_data_url, 'data:audio/') ? p.audio_data_url : '';
+      const bookmarked = isPostBookmarked(p.id);
+      const appreciated = Boolean(p.appreciated);
+      const isSpeaking = speakingPostId === p.id;
+      const createdDate = p.created_at ? new Date(p.created_at).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : '';
+      const editedLabel = p.updated_at ? `<span class="text-[11px] text-stone-400 italic">• Edited</span>` : '';
+      const commentCount = Number(p.comment_count || 0);
+
+      return `
+        <article class="bg-[#fffdf9] border border-[#e5dccb] rounded-2xl p-5 shadow-sm hover:shadow-md hover:border-[#d5c6ab] transition">
+          <div class="flex flex-wrap items-center gap-2 text-xs mb-2.5">
+            ${showStateBadge ? `<span class="bg-[#182238] text-white font-semibold px-2.5 py-0.5 rounded-full">${escapeHtml(getStateName(p.state_slug))}</span>` : ''}
+            <span class="bg-[#b44327]/10 text-[#b44327] font-semibold px-2.5 py-0.5 rounded-full">${escapeHtml(p.culture_category)}</span>
+            ${p.sub_region_or_dialect ? `<span class="bg-[#f6f1e7] border border-[#e5dccb] text-[#4a4236] font-medium px-2.5 py-0.5 rounded-full">${escapeHtml(p.sub_region_or_dialect)}</span>` : ''}
+            ${p.is_seed ? `<span class="bg-[#D59B38]/15 text-[#8a5d14] font-semibold px-2 py-0.5 rounded-full text-[11px]">✦ Curated Archive</span>` : ''}
+            <span class="text-stone-400 ml-auto flex items-center gap-1.5">${createdDate} ${editedLabel}</span>
+          </div>
+
+          <h4 onclick="openReaderModal('${escapeAttr(p.id)}')" class="font-display text-lg sm:text-xl font-bold text-[#182238] hover:text-[#b44327] cursor-pointer transition">
+            ${escapeHtml(p.title)}
+          </h4>
+          <p class="text-stone-700 text-sm mt-2 whitespace-pre-line leading-relaxed">${escapeHtml(p.story_text)}</p>
+          ${safeImg ? `<img onclick="openReaderModal('${escapeAttr(p.id)}')" src="${escapeAttr(safeImg)}" alt="Heritage attachment" class="mt-3.5 rounded-xl max-h-72 w-full sm:w-auto object-cover border border-stone-200 cursor-pointer hover:opacity-95 transition" />` : ''}
+          ${safeAudio ? `<audio controls src="${escapeAttr(safeAudio)}" class="mt-3.5 w-full"></audio>` : ''}
+          ${p.english_translation ? `
+            <div class="mt-3.5 pt-3 border-t border-stone-100 text-sm text-stone-600 bg-[#f9f5ec] border border-[#ece3d2] p-3.5 rounded-xl">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#6e6456] block mb-1">Translation &amp; Cultural Context</span>
+              <p class="whitespace-pre-line leading-relaxed">${escapeHtml(p.english_translation)}</p>
+            </div>
+          ` : ''}
+
+          <div class="mt-4 pt-3 border-t border-stone-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="text-stone-500">
+              Contributed by <span class="font-semibold text-[#182238]">${escapeHtml(p.contributor_name || 'Verified Contributor')}</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" data-appreciate-btn="${escapeAttr(p.id)}" onclick="appreciatePost('${escapeAttr(p.id)}')"
+                      class="px-2.5 py-1 rounded-lg border font-semibold transition ${
+                        appreciated
+                          ? 'bg-[#b44327] text-white border-[#b44327] shadow-xs'
+                          : 'border-[#e5dccb] hover:bg-[#fff5f2] text-[#b44327]'
+                      }">
+                ❤️ ${Number(p.appreciations || 0)}
+              </button>
+              <button type="button" data-bookmark-btn="${escapeAttr(p.id)}" onclick="toggleBookmark('${escapeAttr(p.id)}')"
+                      class="px-2.5 py-1 rounded-lg border ${bookmarked ? 'bg-[#D59B38]/15 text-[#8a5d14] border-[#D59B38]/50' : 'border-[#e5dccb] text-stone-600 hover:bg-[#f6f1e7]'} font-medium transition">
+                ${bookmarked ? '★ Saved' : '☆ Save'}
+              </button>
+              <button type="button" data-speak-btn="${escapeAttr(p.id)}" onclick="toggleReadAloud('${escapeAttr(p.id)}')"
+                      class="px-2.5 py-1 rounded-lg border border-[#e5dccb] text-stone-600 hover:bg-[#f6f1e7] font-medium transition">
+                ${isSpeaking ? '⏹️ Stop' : '🔊 Listen'}
+              </button>
+              <button type="button" onclick="openReaderModal('${escapeAttr(p.id)}', true)"
+                      class="px-2.5 py-1 rounded-lg border border-[#e5dccb] text-[#182238] hover:bg-[#f6f1e7] font-medium transition">
+                💬 ${commentCount}
+              </button>
+              <button type="button" onclick="copyStoryLink('${escapeAttr(p.id)}')"
+                      class="px-2.5 py-1 rounded-lg border border-[#e5dccb] text-stone-600 hover:bg-[#f6f1e7] font-medium transition" title="Copy direct link">
+                🔗 Share
+              </button>
+              ${p.can_edit ? `
+                <button type="button" onclick="openEditModal('${escapeAttr(p.id)}')"
+                        class="px-2.5 py-1 rounded-lg bg-[#182238]/10 hover:bg-[#182238]/20 text-[#182238] font-semibold transition">
+                  ✏️ Edit
+                </button>
+                <button type="button" onclick="openDeleteModal('${escapeAttr(p.id)}')"
+                        class="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 font-semibold transition">
+                  🗑️ Delete
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    async function loadPosts() {
+      const sortVal = document.getElementById('archiveSortSelect').value || 'newest';
+      const params = new URLSearchParams({ state_slug: selectedState, sort: sortVal });
+      if (selectedCategory) params.append('culture_category', selectedCategory);
+      if (selectedDialectFilter) params.append('dialect', selectedDialectFilter);
+      if (searchQuery) params.append('search', searchQuery);
+
+      if (selectedDialectFilter) {
+        document.getElementById('activeDialectChipWrap').classList.remove('hidden');
+        document.getElementById('activeDialectChipText').textContent = `Dialect: ${selectedDialectFilter}`;
+      } else {
+        document.getElementById('activeDialectChipWrap').classList.add('hidden');
+      }
+
+      const res = await fetch(`/api/posts?${params.toString()}`, { headers: authHeaders() });
+      if (!res.ok) return;
+
+      const data = await res.json();
+      const posts = data.posts || [];
+      indexPosts(posts);
+
+      const stObj = statesList.find(s => s.slug === selectedState);
+      document.getElementById('feedHeading').textContent = `${stObj ? stObj.name : ''} — ${selectedCategory || 'All Cultural Contributions'}`;
+      document.getElementById('postCount').textContent = `${posts.length} ${posts.length === 1 ? 'entry' : 'entries'}`;
+
+      const container = document.getElementById('postsContainer');
+      const empty = document.getElementById('emptyState');
+
+      if (posts.length === 0) {
+        container.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      container.innerHTML = posts.map(p => renderPostCard(p, false)).join('');
+    }
+
+    async function appreciatePost(postId) {
+      try {
+        const res = await fetch(`/api/posts/${encodeURIComponent(postId)}/appreciate`, {
+          method: 'POST',
+          headers: authHeaders(),
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (postsIndex[postId]) {
+            postsIndex[postId].appreciations = data.appreciations;
+            postsIndex[postId].appreciated = data.appreciated;
+          }
+          document.querySelectorAll(`[data-appreciate-btn="${CSS.escape(postId)}"]`).forEach(btn => {
+            btn.textContent = `❤️ ${data.appreciations}`;
+            btn.className = `px-2.5 py-1 rounded-lg border font-semibold transition ${
+              data.appreciated
+                ? 'bg-[#b44327] text-white border-[#b44327] shadow-xs'
+                : 'border-[#e5dccb] hover:bg-[#fff5f2] text-[#b44327]'
+            }`;
+          });
+          if (activeReaderPostId === postId) openReaderModal(postId);
+          refreshStats();
+        }
+      } catch (e) {
+        showToast('Could not update appreciation.', 'error');
+      }
+    }
+
+    function updateSpeakButtonsUI() {
+      document.querySelectorAll('[data-speak-btn]').forEach(btn => {
+        const id = btn.getAttribute('data-speak-btn');
+        btn.textContent = speakingPostId === id ? '⏹️ Stop' : '🔊 Listen';
+      });
+    }
+
+    function toggleReadAloud(postId) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Text-to-speech is not supported in this browser.', 'error');
+        return;
+      }
+      if (speakingPostId === postId) {
+        window.speechSynthesis.cancel();
+        speakingPostId = null;
+        updateSpeakButtonsUI();
+        return;
+      }
+      const post = postsIndex[postId];
+      if (!post) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(`${post.title}. ${post.story_text}`);
+      utter.onend = () => {
+        speakingPostId = null;
+        updateSpeakButtonsUI();
+      };
+      utter.onerror = () => {
+        speakingPostId = null;
+        updateSpeakButtonsUI();
+      };
+      speakingPostId = postId;
+      window.speechSynthesis.speak(utter);
+      updateSpeakButtonsUI();
+    }
+
+    async function copyStoryLink(postId) {
+      const url = `${window.location.origin}${window.location.pathname}#story=${encodeURIComponent(postId)}`;
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast('Story link copied to clipboard!', 'success');
+      } catch (e) {
+        window.location.hash = `story=${encodeURIComponent(postId)}`;
+        showToast('Permalink updated in your address bar.', 'info');
+      }
+    }
+
+    // ==================== GALLERY INTERFACE ====================
+    function setGalleryMediaType(type) {
+      galleryMediaType = type;
+      document.querySelectorAll('.gallery-media-btn').forEach(btn => {
+        const active = btn.dataset.media === type;
+        btn.className = `gallery-media-btn px-3 py-1 rounded-md ${
+          active ? 'bg-white text-[#182238] shadow-sm' : 'text-stone-600'
+        }`;
+      });
+      loadGallery();
+    }
+
+    async function loadGallery() {
+      const stateFilter = document.getElementById('galleryStateFilter').value;
+      const params = new URLSearchParams({ media_type: galleryMediaType });
+      if (stateFilter) params.append('state_slug', stateFilter);
+
+      const res = await fetch(`/api/posts?${params.toString()}`, { headers: authHeaders() });
+      if (!res.ok) return;
+      const data = await res.json();
+      const posts = data.posts || [];
+      indexPosts(posts);
+
+      const grid = document.getElementById('galleryGrid');
+      const empty = document.getElementById('galleryEmpty');
+
+      if (posts.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+      grid.innerHTML = posts.map(p => {
+        const safeImg = isSafeMediaDataUrl(p.image_data_url, 'data:image/') ? p.image_data_url : '';
+        const safeAudio = isSafeMediaDataUrl(p.audio_data_url, 'data:audio/') ? p.audio_data_url : '';
+        return `
+          <div class="bg-[#fffdf9] border border-[#e5dccb] rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
+            ${safeImg ? `
+              <img onclick="openReaderModal('${escapeAttr(p.id)}')" src="${escapeAttr(safeImg)}" alt="${escapeAttr(p.title)}"
+                   class="h-48 w-full object-cover cursor-pointer hover:opacity-95 transition" />
+            ` : `
+              <div onclick="openReaderModal('${escapeAttr(p.id)}')" class="h-32 cursor-pointer bg-gradient-to-br from-[#b44327]/15 via-[#D59B38]/15 to-[#2d6a4f]/15 flex flex-col items-center justify-center text-[#b44327] px-4 text-center">
+                <span class="text-2xl mb-1">🎙️</span>
+                <span class="text-xs font-bold uppercase tracking-wider">Oral Heritage Recording</span>
+              </div>
+            `}
+            <div class="p-4 flex-1 flex flex-col">
+              <div class="flex flex-wrap gap-1.5 text-[11px] mb-2">
+                <span class="bg-[#182238] text-white px-2 py-0.5 rounded-full font-semibold">${escapeHtml(getStateName(p.state_slug))}</span>
+                ${p.sub_region_or_dialect ? `<span class="bg-[#f6f1e7] border border-[#e5dccb] text-[#4a4236] px-2 py-0.5 rounded-full">${escapeHtml(p.sub_region_or_dialect)}</span>` : ''}
+              </div>
+              <h4 onclick="openReaderModal('${escapeAttr(p.id)}')" class="font-display font-bold text-[#182238] text-base cursor-pointer hover:text-[#b44327] transition">${escapeHtml(p.title)}</h4>
+              <p class="text-xs text-stone-600 mt-1 line-clamp-2">${escapeHtml(p.story_text)}</p>
+              ${safeAudio ? `<audio controls src="${escapeAttr(safeAudio)}" class="mt-3 w-full"></audio>` : ''}
+              <div class="mt-auto pt-3 flex items-center justify-between text-xs border-t border-stone-100">
+                <span class="text-stone-500">By ${escapeHtml(p.contributor_name || 'Contributor')}</span>
+                <div class="flex items-center gap-2.5">
+                  <button type="button" onclick="openReaderModal('${escapeAttr(p.id)}')" class="text-[#b44327] font-semibold hover:underline">Read Full</button>
+                  ${p.can_edit ? `<button type="button" onclick="openEditModal('${escapeAttr(p.id)}')" class="text-[#182238] font-semibold hover:underline">Edit</button>` : ''}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== ATLAS INTERFACE ====================
+    function getDialectCount(dialectName) {
+      const map = archiveStats.dialects || {};
+      const target = dialectName.toLowerCase();
+      for (const [k, v] of Object.entries(map)) {
+        if (k.toLowerCase() === target) return v;
+      }
+      return 0;
+    }
+
+    function renderAtlas() {
+      const totalDialects = Object.keys(archiveStats.dialects || {}).length;
+      document.getElementById('atlasSummaryStats').innerHTML = [
+        { label: 'Total Archive Entries', value: archiveStats.total_posts || 0, tone: 'text-[#b44327]' },
+        { label: 'Heritage Photos', value: archiveStats.photo_count || 0, tone: 'text-[#182238]' },
+        { label: 'Audio Recordings', value: archiveStats.audio_count || 0, tone: 'text-[#2d6a4f]' },
+        { label: 'Active Dialects Logged', value: totalDialects, tone: 'text-[#9d6d1b]' },
+      ].map(item => `
+        <div class="bg-[#f9f5ec] border border-[#e5dccb] rounded-xl p-3.5">
+          <div class="font-display text-2xl font-extrabold ${item.tone}">${item.value}</div>
+          <div class="text-xs text-[#5c5346] mt-0.5">${escapeHtml(item.label)}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('atlasStatesGrid').innerHTML = statesList.map(st => {
+        const stateCount = (archiveStats.by_state && archiveStats.by_state[st.slug]) || 0;
+        const accent = st.accent || '#b44327';
+        return `
+          <div class="bg-[#fffdf9] border border-[#e5dccb] rounded-2xl p-5 flex flex-col justify-between shadow-sm relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1.5" style="background-color: ${escapeAttr(accent)}"></div>
+            <div>
+              <div class="flex items-center justify-between gap-2 pt-1">
+                <h3 class="font-display text-lg font-bold text-[#182238]">${escapeHtml(st.name)}</h3>
+                <span class="text-xs font-semibold bg-[#b44327]/10 text-[#b44327] px-2.5 py-0.5 rounded-full">
+                  ${stateCount} ${stateCount === 1 ? 'entry' : 'entries'}
+                </span>
+              </div>
+              <p class="text-xs text-[#5c5346] mt-1.5 leading-relaxed">${escapeHtml(st.tagline)}</p>
+
+              <div class="mt-4">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-stone-500">Explore by Dialect</span>
+                <div class="mt-2 flex flex-wrap gap-1.5">
+                  ${st.dialects.map(d => {
+                    const dCount = getDialectCount(d);
+                    return `
+                      <button type="button" onclick="jumpToDialect('${escapeAttr(st.slug)}', '${escapeAttr(d)}')"
+                              class="text-xs bg-[#f6f1e7] hover:bg-[#b44327] hover:text-white text-[#182238] border border-[#e5dccb] px-2.5 py-1 rounded-full transition flex items-center gap-1.5">
+                        <span>${escapeHtml(d)}</span>
+                        ${dCount > 0 ? `<span class="text-[10px] font-bold opacity-75">· ${dCount}</span>` : ''}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-5 pt-3 border-t border-stone-100 flex items-center justify-between gap-2">
+              <button type="button" onclick="jumpToState('${escapeAttr(st.slug)}')" class="text-xs font-semibold text-[#182238] hover:underline">
+                Browse Chapter &rarr;
+              </button>
+              <button type="button" onclick="handleContributeClick('${escapeAttr(st.slug)}')" class="text-xs font-semibold bg-[#b44327] hover:bg-[#94341c] text-white px-3 py-1.5 rounded-lg shadow-xs">
+                + Contribute
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const maxCat = Math.max(1, ...Object.values(archiveStats.by_category || { a: 1 }));
+      document.getElementById('atlasCategoryBars').innerHTML = categoriesList.map(cat => {
+        const count = (archiveStats.by_category && archiveStats.by_category[cat]) || 0;
+        const pct = Math.round((count / maxCat) * 100);
+        return `
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <button type="button" onclick="jumpToCategory('${escapeAttr(cat)}')" class="font-semibold text-[#182238] hover:text-[#b44327]">${escapeHtml(cat)}</button>
+              <span class="text-stone-500 font-medium">${count}</span>
+            </div>
+            <div class="w-full bg-[#f6f1e7] rounded-full h-2.5 overflow-hidden border border-[#e5dccb]/60">
+              <div class="bg-gradient-to-r from-[#b44327] to-[#d59b38] h-2.5 rounded-full transition-all" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const contributors = archiveStats.top_contributors || [];
+      const contribEl = document.getElementById('atlasContributorsList');
+      if (contributors.length === 0) {
+        contribEl.innerHTML = '<p class="text-xs text-stone-500">No contributors logged yet.</p>';
+      } else {
+        contribEl.innerHTML = contributors.map((c, idx) => `
+          <div class="flex items-center justify-between bg-[#f9f5ec] border border-[#e5dccb] rounded-xl px-3 py-2">
+            <div class="flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-[#182238] text-white text-[11px] font-bold flex items-center justify-center">${idx + 1}</span>
+              <span class="text-xs font-semibold text-[#182238]">${escapeHtml(c.name)}</span>
+            </div>
+            <span class="text-[11px] font-semibold text-[#b44327] bg-[#b44327]/10 px-2 py-0.5 rounded-full">${c.count} ${c.count === 1 ? 'story' : 'stories'}</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    async function jumpToState(slug) {
+      selectedState = slug;
+      selectedCategory = '';
+      selectedDialectFilter = '';
+      renderStateCards();
+      renderCategories();
+      await switchView('archive');
+    }
+
+    async function jumpToDialect(slug, dialect) {
+      selectedState = slug;
+      selectedCategory = '';
+      selectedDialectFilter = dialect;
+      renderStateCards();
+      renderCategories();
+      await switchView('archive');
+    }
+
+    async function jumpToCategory(cat) {
+      selectedCategory = cat;
+      selectedDialectFilter = '';
+      renderCategories();
+      await switchView('archive');
+    }
+
+    // ==================== CONTRIBUTOR STUDIO INTERFACE ====================
+    function setStudioTab(tab) {
+      studioTab = tab;
+      document.getElementById('studioTabMine').className = tab === 'mine'
+        ? 'px-3 py-1.5 rounded-md bg-white text-[#182238] shadow-sm whitespace-nowrap'
+        : 'px-3 py-1.5 rounded-md text-stone-600 whitespace-nowrap';
+      document.getElementById('studioTabBookmarks').className = tab === 'bookmarks'
+        ? 'px-3 py-1.5 rounded-md bg-white text-[#182238] shadow-sm whitespace-nowrap'
+        : 'px-3 py-1.5 rounded-md text-stone-600 whitespace-nowrap';
+      loadStudio();
+    }
+
+    async function loadStudio() {
+      const statsRow = document.getElementById('studioStatsRow');
+      const content = document.getElementById('studioContent');
+
+      if (studioTab === 'bookmarks') {
+        statsRow.innerHTML = '';
+        let savedPosts = [];
+        if (currentUser && authToken) {
+          const res = await fetch('/api/bookmarks', { headers: authHeaders() });
+          if (res.ok) {
+            const data = await res.json();
+            savedPosts = data.posts || [];
+          }
+        } else {
+          const ids = getGuestBookmarkIds();
+          if (ids.length > 0) {
+            const res = await fetch('/api/posts', { headers: authHeaders() });
+            if (res.ok) {
+              const data = await res.json();
+              const all = data.posts || [];
+              savedPosts = all.filter(p => ids.includes(p.id));
+            }
+          }
+        }
+        indexPosts(savedPosts);
+        if (savedPosts.length === 0) {
+          content.innerHTML = `
+            <div class="bg-[#fffdf9] border-2 border-dashed border-[#d9ceb8] rounded-2xl p-10 text-center">
+              <p class="font-display font-bold text-[#182238]">No saved stories yet</p>
+              <p class="text-xs text-[#5c5346] mt-1">Click "☆ Save" on any story in the Archive Feed to bookmark it here with live updates.</p>
+            </div>
+          `;
+          return;
+        }
+        content.innerHTML = savedPosts.map(p => renderPostCard(p, true)).join('');
+        return;
+      }
+
+      if (!currentUser || !authToken) {
+        statsRow.innerHTML = '';
+        content.innerHTML = `
+          <div class="bg-[#fffdf9] border-2 border-dashed border-[#d9ceb8] rounded-2xl p-10 text-center">
+            <h3 class="font-display text-lg font-bold text-[#182238]">Sign in to access your Contributor Studio</h3>
+            <p class="text-sm text-[#5c5346] mt-1.5 max-w-md mx-auto">
+              Manage all cultural stories you have published across states, update details or attachments, and track appreciations.
+            </p>
+            <button type="button" onclick="openAuthModal(false)" class="mt-4 bg-[#b44327] hover:bg-[#94341c] text-white text-sm font-semibold px-5 py-2.5 rounded-lg shadow">
+              Sign In / Create Account
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const res = await fetch('/api/posts?mine_only=true', { headers: authHeaders() });
+      if (res.status === 401) {
+        signOut(false);
+        renderAuthHeader();
+        return loadStudio();
+      }
+      const data = await res.json();
+      const myPosts = data.posts || [];
+      indexPosts(myPosts);
+
+      const statesCovered = new Set(myPosts.map(p => p.state_slug)).size;
+      const totalAppreciations = myPosts.reduce((acc, p) => acc + Number(p.appreciations || 0), 0);
+      const mediaUploads = myPosts.filter(p => p.image_data_url || p.audio_data_url).length;
+
+      statsRow.innerHTML = [
+        { label: 'My Published Stories', value: myPosts.length },
+        { label: 'States Covered', value: statesCovered },
+        { label: 'Media Attachments', value: mediaUploads },
+        { label: 'Total Appreciations', value: totalAppreciations },
+      ].map(item => `
+        <div class="bg-[#fffdf9] border border-[#e5dccb] rounded-xl p-4 shadow-xs">
+          <div class="font-display text-2xl font-extrabold text-[#182238]">${item.value}</div>
+          <div class="text-xs text-[#5c5346] mt-0.5">${escapeHtml(item.label)}</div>
+        </div>
+      `).join('');
+
+      if (myPosts.length === 0) {
+        content.innerHTML = `
+          <div class="bg-[#fffdf9] border-2 border-dashed border-[#d9ceb8] rounded-2xl p-10 text-center">
+            <p class="font-display font-bold text-[#182238]">You haven't published any stories yet</p>
+            <p class="text-xs text-[#5c5346] mt-1">Share a folk tale, family recipe, proverb, or voice recording from your state.</p>
+            <button type="button" onclick="openPostModal()" class="mt-4 bg-[#b44327] hover:bg-[#94341c] text-white text-sm font-semibold px-5 py-2 rounded-lg shadow-sm">
+              + Publish Your First Story
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      content.innerHTML = myPosts.map(p => renderPostCard(p, true)).join('');
+    }
+
+    // ==================== CREATE & EDIT MODAL ====================
+    function openPostModal(editPost = null, prefillState = null, prefillDialect = null) {
+      if (!currentUser || !authToken) {
+        openAuthModal(true);
+        return;
+      }
+      editingPostId = editPost ? editPost.id : null;
+      uploadedImageDataUrl = '';
+      uploadedAudioDataUrl = '';
+      pendingReads = 0;
+
+      document.getElementById('postError').classList.add('hidden');
+      document.getElementById('aiTranslateNote').classList.add('hidden');
+      document.getElementById('voiceStatus').classList.add('hidden');
+      document.getElementById('postForm').reset();
+      document.getElementById('removeImageCheck').checked = false;
+      document.getElementById('removeAudioCheck').checked = false;
+      document.getElementById('newImagePreviewWrap').classList.add('hidden');
+      document.getElementById('newAudioPreviewWrap').classList.add('hidden');
+
+      if (editPost) {
+        document.getElementById('postModalTitle').textContent = 'Edit Cultural Entry';
+        document.getElementById('postingAsLabel').textContent = `Editing story as ${currentUser.name}`;
+        document.getElementById('formState').value = editPost.state_slug;
+        document.getElementById('formCategory').value = editPost.culture_category;
+        document.getElementById('formDialect').value = editPost.sub_region_or_dialect || '';
+        document.getElementById('formTitle').value = editPost.title || '';
+        document.getElementById('formStory').value = editPost.story_text || '';
+        document.getElementById('formTranslation').value = editPost.english_translation || '';
+
+        const hasImg = isSafeMediaDataUrl(editPost.image_data_url, 'data:image/');
+        document.getElementById('existingImageWrap').classList.toggle('hidden', !hasImg);
+        if (hasImg) document.getElementById('existingImagePreview').src = editPost.image_data_url;
+
+        const hasAudio = isSafeMediaDataUrl(editPost.audio_data_url, 'data:audio/');
+        document.getElementById('existingAudioWrap').classList.toggle('hidden', !hasAudio);
+        if (hasAudio) document.getElementById('existingAudioPreview').src = editPost.audio_data_url;
+      } else {
+        document.getElementById('postModalTitle').textContent = 'Post to State Cultural Archive';
+        document.getElementById('postingAsLabel').textContent = `Publishing as ${currentUser.name} (${currentUser.email})`;
+        document.getElementById('formState').value = prefillState || selectedState;
+        if (prefillDialect) document.getElementById('formDialect').value = prefillDialect;
+        document.getElementById('existingImageWrap').classList.add('hidden');
+        document.getElementById('existingAudioWrap').classList.add('hidden');
+      }
+
+      updateDialectHints();
+      updatePostSubmitState();
+      document.getElementById('postModal').classList.remove('hidden');
+      document.getElementById('postModal').classList.add('flex');
+    }
+
+    function openEditModal(postId) {
+      const post = postsIndex[postId];
+      if (!post) return;
+      closeReaderModal();
+      openPostModal(post);
+    }
+
+    function closePostModal() {
+      if (isListening && recognition) recognition.stop();
+      stopAudioRecorderIfActive();
+      editingPostId = null;
+      document.getElementById('postModal').classList.add('hidden');
+      document.getElementById('postModal').classList.remove('flex');
+    }
+
+    function updatePostSubmitState() {
+      const btn = document.getElementById('postSubmitBtn');
+      btn.disabled = pendingReads > 0;
+      if (pendingReads > 0) {
+        btn.textContent = 'Processing attachment...';
+      } else {
+        btn.textContent = editingPostId ? 'Save Changes' : 'Publish to Archive';
+      }
+    }
+
+    function readMediaFile(file, expectedPrefix, onSuccess) {
+      const errEl = document.getElementById('postError');
+      errEl.classList.add('hidden');
+      if (!file.type.startsWith(expectedPrefix)) {
+        errEl.textContent = `Selected file must be a valid ${expectedPrefix.replace('/', '')} file.`;
+        errEl.classList.remove('hidden');
+        onSuccess('');
+        return;
+      }
+      if (file.size > 3_500_000) {
+        errEl.textContent = 'Attachment must be under 3.5 MB.';
+        errEl.classList.remove('hidden');
+        onSuccess('');
+        return;
+      }
+      pendingReads++;
+      updatePostSubmitState();
+      const reader = new FileReader();
+      reader.onload = () => {
+        pendingReads = Math.max(0, pendingReads - 1);
+        onSuccess(typeof reader.result === 'string' ? reader.result : '');
+        updatePostSubmitState();
+      };
+      reader.onerror = () => {
+        pendingReads = Math.max(0, pendingReads - 1);
+        errEl.textContent = 'Failed to read selected file.';
+        errEl.classList.remove('hidden');
+        onSuccess('');
+        updatePostSubmitState();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleImageUpload(e) {
+      const file = e.target.files[0];
+      if (!file) { clearNewImage(); return; }
+      readMediaFile(file, 'image/', (result) => {
+        uploadedImageDataUrl = result;
+        if (result) {
+          document.getElementById('newImagePreview').src = result;
+          document.getElementById('newImagePreviewWrap').classList.remove('hidden');
+        }
+      });
+    }
+
+    function clearNewImage() {
+      uploadedImageDataUrl = '';
+      document.getElementById('formImage').value = '';
+      document.getElementById('newImagePreviewWrap').classList.add('hidden');
+    }
+
+    function handleAudioUpload(e) {
+      const file = e.target.files[0];
+      if (!file) { clearNewAudio(); return; }
+      readMediaFile(file, 'audio/', (result) => {
+        uploadedAudioDataUrl = result;
+        if (result) {
+          document.getElementById('newAudioPreview').src = result;
+          document.getElementById('newAudioPreviewWrap').classList.remove('hidden');
+        }
+      });
+    }
+
+    function clearNewAudio() {
+      uploadedAudioDataUrl = '';
+      document.getElementById('formAudio').value = '';
+      document.getElementById('newAudioPreviewWrap').classList.add('hidden');
+    }
+
+    // ==================== IN-BROWSER VOICE RECORDER (MediaRecorder) ====================
+    let mediaRecorder = null;
+    let recordedChunks = [];
+    let recorderTimerInterval = null;
+    let recorderSeconds = 0;
+
+    function stopAudioRecorderIfActive() {
+      if (mediaRecorder && mediaRecorder.state === 'recording') {
+        mediaRecorder.stop();
+      }
+      if (recorderTimerInterval) {
+        clearInterval(recorderTimerInterval);
+        recorderTimerInterval = null;
+      }
+    }
+
+    async function toggleAudioRecorder() {
+      const btn = document.getElementById('recordAudioBtn');
+      const activeBox = document.getElementById('recorderActiveBox');
+
+      if (mediaRecorder && mediaRecorder.state === 'recording') {
+        stopAudioRecorderIfActive();
+        return;
+      }
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+        showToast('In-browser audio recording is not supported here. Please upload an audio file instead.', 'error');
+        return;
+      }
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        recordedChunks = [];
+        const mimeType = MediaRecorder.isTypeSupported('audio/webm;codecs=opus')
+          ? 'audio/webm;codecs=opus'
+          : MediaRecorder.isTypeSupported('audio/webm')
+            ? 'audio/webm'
+            : '';
+
+        mediaRecorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+
+        mediaRecorder.ondataavailable = (ev) => {
+          if (ev.data && ev.data.size > 0) recordedChunks.push(ev.data);
+        };
+
+        mediaRecorder.onstop = () => {
+          stream.getTracks().forEach(t => t.stop());
+          clearInterval(recorderTimerInterval);
+          recorderTimerInterval = null;
+          activeBox.classList.add('hidden');
+          btn.textContent = '● Record Voice';
+          btn.className = 'text-[11px] bg-[#182238] hover:bg-[#273553] text-white font-semibold px-2.5 py-1 rounded-full transition';
+
+          const blob = new Blob(recordedChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
+          if (blob.size > 3_500_000) {
+            showToast('Recording exceeded 3.5 MB limit. Try a shorter clip.', 'error');
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = () => {
+            uploadedAudioDataUrl = typeof reader.result === 'string' ? reader.result : '';
+            if (uploadedAudioDataUrl) {
+              document.getElementById('newAudioPreview').src = uploadedAudioDataUrl;
+              document.getElementById('newAudioPreviewWrap').classList.remove('hidden');
+              showToast('Voice recording attached! Preview it below.', 'success');
+            }
+          };
+          reader.readAsDataURL(blob);
+        };
+
+        recorderSeconds = 0;
+        document.getElementById('recorderTimer').textContent = '00:00';
+        recorderTimerInterval = setInterval(() => {
+          recorderSeconds++;
+          const m = String(Math.floor(recorderSeconds / 60)).padStart(2, '0');
+          const s = String(recorderSeconds % 60).padStart(2, '0');
+          document.getElementById('recorderTimer').textContent = `${m}:${s}`;
+          if (recorderSeconds >= 120) stopAudioRecorderIfActive();
+        }, 1000);
+
+        mediaRecorder.start();
+        activeBox.classList.remove('hidden');
+        btn.textContent = '■ Stop Recording';
+        btn.className = 'text-[11px] bg-red-600 hover:bg-red-700 text-white font-semibold px-2.5 py-1 rounded-full transition';
+      } catch (err) {
+        showToast('Microphone permission denied or unavailable.', 'error');
+      }
+    }
+
+    async function submitPost(e) {
+      e.preventDefault();
+      if (!authToken) {
+        closePostModal();
+        openAuthModal(true);
+        return;
+      }
+      if (pendingReads > 0) return;
+
+      const errEl = document.getElementById('postError');
+      errEl.classList.add('hidden');
+
+      const isEdit = Boolean(editingPostId);
+      const payload = {
+        state_slug: document.getElementById('formState').value,
+        culture_category: document.getElementById('formCategory').value,
+        sub_region_or_dialect: document.getElementById('formDialect').value,
+        title: document.getElementById('formTitle').value,
+        story_text: document.getElementById('formStory').value,
+        english_translation: document.getElementById('formTranslation').value,
+      };
+
+      if (isEdit) {
+        payload.remove_image = document.getElementById('removeImageCheck').checked;
+        payload.remove_audio = document.getElementById('removeAudioCheck').checked;
+        if (uploadedImageDataUrl) payload.image_data_url = uploadedImageDataUrl;
+        if (uploadedAudioDataUrl) payload.audio_data_url = uploadedAudioDataUrl;
+      } else {
+        payload.image_data_url = uploadedImageDataUrl;
+        payload.audio_data_url = uploadedAudioDataUrl;
+      }
+
+      const url = isEdit ? `/api/posts/${encodeURIComponent(editingPostId)}` : '/api/posts';
+      const method = isEdit ? 'PUT' : 'POST';
+
+      try {
+        const res = await fetch(url, {
+          method,
+          headers: apiHeaders(true),
+          body: JSON.stringify(payload),
+        });
+
+        if (res.status === 401) {
+          signOut(true);
+          closePostModal();
+          openAuthModal(true);
+          return;
+        }
+
+        if (res.ok) {
+          if (activeView === 'archive') {
+            selectedState = payload.state_slug;
+          }
+          document.getElementById('postForm').reset();
+          uploadedImageDataUrl = '';
+          uploadedAudioDataUrl = '';
+          closePostModal();
+          renderStateCards();
+          showToast(isEdit ? 'Story updated in archive!' : 'Story published to VIRASAT!', 'success');
+          await refreshCurrentView();
+        } else {
+          const err = await res.json();
+          errEl.textContent = err.detail || 'Could not save post.';
+          errEl.classList.remove('hidden');
+        }
+      } catch (err) {
+        errEl.textContent = 'Network error while saving story.';
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    // ==================== DELETE MODAL ====================
+    function openDeleteModal(postId) {
+      const post = postsIndex[postId];
+      if (!post) return;
+      closeReaderModal();
+      deletingPostId = postId;
+      document.getElementById('deleteTargetTitle').textContent = `"${post.title}"`;
+      document.getElementById('deleteError').classList.add('hidden');
+      document.getElementById('deleteModal').classList.remove('hidden');
+      document.getElementById('deleteModal').classList.add('flex');
+    }
+
+    function closeDeleteModal() {
+      deletingPostId = null;
+      document.getElementById('deleteModal').classList.add('hidden');
+      document.getElementById('deleteModal').classList.remove('flex');
+    }
+
+    async function confirmDeletePost() {
+      if (!deletingPostId || !authToken) return;
+      const errEl = document.getElementById('deleteError');
+      errEl.classList.add('hidden');
+      const btn = document.getElementById('confirmDeleteBtn');
+      btn.disabled = true;
+      btn.textContent = 'Deleting...';
+
+      try {
+        const res = await fetch(`/api/posts/${encodeURIComponent(deletingPostId)}`, {
+          method: 'DELETE',
+          headers: authHeaders(),
+        });
+        if (res.status === 401) {
+          closeDeleteModal();
+          signOut(true);
+          openAuthModal(false);
+          return;
+        }
+        if (res.ok) {
+          const ids = getGuestBookmarkIds().filter(id => id !== deletingPostId);
+          localStorage.setItem('virasat_bookmark_ids', JSON.stringify(ids));
+          delete postsIndex[deletingPostId];
+          closeDeleteModal();
+          showToast('Story permanently deleted.', 'info');
+          await refreshCurrentView();
+        } else {
+          const err = await res.json();
+          errEl.textContent = err.detail || 'Could not delete story.';
+          errEl.classList.remove('hidden');
+        }
+      } catch (e) {
+        errEl.textContent = 'Network error while deleting.';
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Delete Permanently';
+      }
+    }
+
+    // ==================== READER MODAL + REGIONAL NOTES ====================
+    async function openStoryById(postId) {
+      try {
+        const res = await fetch(`/api/posts/${encodeURIComponent(postId)}`, { headers: authHeaders() });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data.post) {
+          postsIndex[data.post.id] = data.post;
+          openReaderModal(data.post.id, false, data.comments || []);
+        }
+      } catch (e) {}
+    }
+
+    async function openReaderModal(postId, focusComments = false, preloadedComments = null) {
+      const p = postsIndex[postId];
+      if (!p) return;
+      activeReaderPostId = postId;
+
+      const safeImg = isSafeMediaDataUrl(p.image_data_url, 'data:image/') ? p.image_data_url : '';
+      const safeAudio = isSafeMediaDataUrl(p.audio_data_url, 'data:audio/') ? p.audio_data_url : '';
+      const bookmarked = isPostBookmarked(p.id);
+
+      document.getElementById('readerBadges').innerHTML = `
+        <span class="bg-[#182238] text-white font-semibold px-2.5 py-0.5 rounded-full">${escapeHtml(getStateName(p.state_slug))}</span>
+        <span class="bg-[#b44327]/10 text-[#b44327] font-semibold px-2.5 py-0.5 rounded-full">${escapeHtml(p.culture_category)}</span>
+        ${p.sub_region_or_dialect ? `<span class="bg-[#f6f1e7] border border-[#e5dccb] text-[#4a4236] px-2.5 py-0.5 rounded-full">${escapeHtml(p.sub_region_or_dialect)}</span>` : ''}
+      `;
+      document.getElementById('readerTitle').textContent = p.title;
+      document.getElementById('readerBody').innerHTML = `
+        ${safeImg ? `<img src="${escapeAttr(safeImg)}" alt="Heritage attachment" class="w-full max-h-96 object-contain rounded-xl border border-stone-200 bg-[#faf7f2]" />` : ''}
+        ${safeAudio ? `<audio controls src="${escapeAttr(safeAudio)}" class="w-full"></audio>` : ''}
+        <p class="text-stone-800 text-sm sm:text-base whitespace-pre-line leading-relaxed">${escapeHtml(p.story_text)}</p>
+        ${p.english_translation ? `
+          <div class="bg-[#f9f5ec] border border-[#e5dccb] rounded-xl p-4 text-sm text-stone-700">
+            <span class="text-xs font-bold uppercase tracking-wide text-stone-500 block mb-1">Translation &amp; Cultural Context</span>
+            <p class="whitespace-pre-line leading-relaxed">${escapeHtml(p.english_translation)}</p>
+          </div>
+        ` : ''}
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-stone-200 text-xs text-stone-500">
+          <span>Contributed by <strong class="text-[#182238]">${escapeHtml(p.contributor_name || 'Verified Contributor')}</strong></span>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" onclick="appreciatePost('${escapeAttr(p.id)}')"
+                    class="px-2.5 py-1 rounded-lg border font-semibold ${p.appreciated ? 'bg-[#b44327] text-white border-[#b44327]' : 'border-[#e5dccb] text-[#b44327]'}">
+              ❤️ ${Number(p.appreciations || 0)}
+            </button>
+            <button type="button" onclick="toggleBookmark('${escapeAttr(p.id)}')"
+                    class="px-2.5 py-1 rounded-lg border font-medium ${bookmarked ? 'bg-[#D59B38]/15 text-[#8a5d14] border-[#D59B38]/50' : 'border-[#e5dccb] text-stone-600'}">
+              ${bookmarked ? '★ Saved' : '☆ Save'}
+            </button>
+            <button type="button" onclick="toggleReadAloud('${escapeAttr(p.id)}')"
+                    class="px-2.5 py-1 rounded-lg border border-[#e5dccb] text-stone-600 font-medium">
+              ${speakingPostId === p.id ? '⏹️ Stop' : '🔊 Listen'}
+            </button>
+            <button type="button" onclick="copyStoryLink('${escapeAttr(p.id)}')"
+                    class="px-2.5 py-1 rounded-lg border border-[#e5dccb] text-stone-600 font-medium">
+              🔗 Share
+            </button>
+            ${p.can_edit ? `
+              <button type="button" onclick="openEditModal('${escapeAttr(p.id)}')" class="px-2.5 py-1 rounded-lg bg-[#182238]/10 hover:bg-[#182238]/20 text-[#182238] font-semibold">✏️ Edit</button>
+              <button type="button" onclick="openDeleteModal('${escapeAttr(p.id)}')" class="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 font-semibold">🗑️ Delete</button>
+            ` : ''}
+          </div>
+        </div>
+
+        <!-- Regional Notes & Variations Section -->
+        <div class="pt-4 border-t border-stone-200 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="font-display font-bold text-sm text-[#182238]">Regional Notes &amp; Variations</h4>
+            <span id="readerCommentCountLabel" class="text-xs text-stone-500"></span>
+          </div>
+          <div id="readerCommentsList" class="space-y-2.5">
+            <p class="text-xs text-stone-400">Loading notes...</p>
+          </div>
+          ${currentUser && authToken ? `
+            <form onsubmit="submitComment(event, '${escapeAttr(p.id)}')" class="flex gap-2 pt-1">
+              <input id="commentInput" type="text" required minlength="2" maxlength="1000"
+                     placeholder="Share a regional variation, lyric, or cultural context..."
+                     class="flex-1 border border-stone-300 rounded-lg px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-[#b44327]" />
+              <button type="submit" class="bg-[#182238] hover:bg-[#273553] text-white text-xs font-semibold px-3.5 py-2 rounded-lg shrink-0">
+                Add Note
+              </button>
+            </form>
+          ` : `
+            <p class="text-xs text-[#5c5346] bg-[#faf7f2] border border-[#e5dccb] rounded-lg px-3 py-2">
+              <button type="button" onclick="closeReaderModal(); openAuthModal(false);" class="text-[#b44327] font-semibold hover:underline">Sign in</button>
+              to add a dialect variation or cultural note to this entry.
+            </p>
+          `}
+        </div>
+      `;
+
+      document.getElementById('readerModal').classList.remove('hidden');
+      document.getElementById('readerModal').classList.add('flex');
+
+      if (preloadedComments) {
+        renderReaderComments(p.id, preloadedComments);
+      } else {
+        await loadReaderComments(p.id);
+      }
+      if (focusComments) {
+        const input = document.getElementById('commentInput');
+        if (input) input.focus();
+      }
+    }
+
+    async function loadReaderComments(postId) {
+      try {
+        const res = await fetch(`/api/posts/${encodeURIComponent(postId)}/comments`, { headers: authHeaders() });
+        if (!res.ok) return;
+        const data = await res.json();
+        renderReaderComments(postId, data.comments || []);
+      } catch (e) {}
+    }
+
+    function renderReaderComments(postId, comments) {
+      const listEl = document.getElementById('readerCommentsList');
+      const countEl = document.getElementById('readerCommentCountLabel');
+      if (!listEl) return;
+      if (countEl) countEl.textContent = `${comments.length} ${comments.length === 1 ? 'note' : 'notes'}`;
+      if (postsIndex[postId]) postsIndex[postId].comment_count = comments.length;
+
+      if (comments.length === 0) {
+        listEl.innerHTML = '<p class="text-xs text-stone-400 italic">No regional notes yet. Be the first to add local context or a variant.</p>';
+        return;
+      }
+      listEl.innerHTML = comments.map(c => `
+        <div class="bg-[#f9f5ec] border border-[#e5dccb] rounded-xl p-3 text-xs">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="font-bold text-[#182238]">${escapeHtml(c.author_name)}</span>
+            <div class="flex items-center gap-2">
+              <span class="text-stone-400">${c.created_at ? new Date(c.created_at).toLocaleDateString() : ''}</span>
+              ${c.can_delete ? `<button type="button" onclick="deleteComment('${escapeAttr(postId)}', '${escapeAttr(c.id)}')" class="text-red-600 hover:underline">Delete</button>` : ''}
+            </div>
+          </div>
+          <p class="text-stone-700 leading-relaxed">${escapeHtml(c.text)}</p>
+        </div>
+      `).join('');
+    }
+
+    async function submitComment(e, postId) {
+      e.preventDefault();
+      const input = document.getElementById('commentInput');
+      const text = input.value.trim();
+      if (!text) return;
+      try {
+        const res = await fetch(`/api/posts/${encodeURIComponent(postId)}/comments`, {
+          method: 'POST',
+          headers: apiHeaders(true),
+          body: JSON.stringify({ text }),
+        });
+        if (res.ok) {
+          input.value = '';
+          await loadReaderComments(postId);
+          showToast('Note added!', 'success');
+          refreshCurrentView();
+        } else {
+          const err = await res.json();
+          showToast(err.detail || 'Could not add note.', 'error');
+        }
+      } catch (err) {
+        showToast('Network error adding note.', 'error');
+      }
+    }
+
+    async function deleteComment(postId, commentId) {
+      try {
+        const res = await fetch(`/api/posts/${encodeURIComponent(postId)}/comments/${encodeURIComponent(commentId)}`, {
+          method: 'DELETE',
+          headers: authHeaders(),
+        });
+        if (res.ok) {
+          await loadReaderComments(postId);
+          showToast('Note removed.', 'info');
+          refreshCurrentView();
+        }
+      } catch (e) {}
+    }
+
+    function closeReaderModal() {
+      activeReaderPostId = null;
+      document.getElementById('readerModal').classList.add('hidden');
+      document.getElementById('readerModal').classList.remove('flex');
+    }
+
+    // ==================== AI TRANSLATE ====================
+    async function autoTranslate() {
+      const text = document.getElementById('formStory').value.trim();
+      if (!text) {
+        showToast('Enter the cultural text first before translating.', 'info');
+        return;
+      }
+      const btn = document.getElementById('aiTranslateBtn');
+      const noteEl = document.getElementById('aiTranslateNote');
+      noteEl.classList.add('hidden');
+      btn.disabled = true;
+      btn.textContent = 'Translating...';
+      try {
+        const res = await fetch('/api/ai/translate-and-preserve', {
+          method: 'POST',
+          headers: apiHeaders(true),
+          body: JSON.stringify({
+            text,
+            state_slug: document.getElementById('formState').value,
+            dialect: document.getElementById('formDialect').value,
+          }),
+        });
+        if (res.status === 401) {
+          signOut(true);
+          closePostModal();
+          openAuthModal(true);
+          return;
+        }
+        const data = await res.json();
+        if (!res.ok) {
+          showToast(data.detail || 'Translation failed.', 'error');
+        } else if (data.english_translation) {
+          document.getElementById('formTranslation').value = data.english_translation;
+          showToast('Translation added!', 'success');
+        } else if (data.cultural_note) {
+          noteEl.textContent = data.cultural_note;
+          noteEl.classList.remove('hidden');
+        }
+      } catch (err) {
+        showToast('Could not reach translation service.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '✨ Auto-Translate with AI';
+      }
+    }
+
+    // ==================== HELPERS & SPEECH-TO-TEXT ====================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str);
+    }
+
+    let recognition = null;
+    let isListening = false;
+
+    function toggleVoiceDictation() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        showToast('Live voice-to-text dictation works in Chrome, Edge, or Safari.', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('voiceBtn');
+      const statusEl = document.getElementById('voiceStatus');
+      const storyBox = document.getElementById('formStory');
+
+      if (isListening && recognition) {
+        recognition.stop();
+        return;
+      }
+
+      recognition = new SpeechRecognition();
+      recognition.lang = document.getElementById('speechLang').value;
+      recognition.continuous = true;
+      recognition.interimResults = true;
+
+      let finalTranscript = storyBox.value ? storyBox.value + ' ' : '';
+
+      recognition.onstart = () => {
+        isListening = true;
+        btn.textContent = '⏹️ Stop Dictating';
+        btn.classList.add('animate-pulse');
+        statusEl.textContent = 'Listening... Speak your folk tale, song, or tradition clearly.';
+        statusEl.classList.remove('hidden');
+      };
+
+      recognition.onresult = (event) => {
+        let interim = '';
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          const transcript = event.results[i][0].transcript;
+          if (event.results[i].isFinal) {
+            finalTranscript += transcript + ' ';
+          } else {
+            interim += transcript;
+          }
+        }
+        storyBox.value = (finalTranscript + interim).trim();
+
+        const titleInput = document.getElementById('formTitle');
+        if (!titleInput.value.trim() && storyBox.value.length > 8) {
+          titleInput.value = storyBox.value.split(' ').slice(0, 6).join(' ') + '...';
+        }
+      };
+
+      recognition.onerror = (event) => {
+        statusEl.textContent = `Microphone error: ${event.error}. Check browser mic permissions.`;
+      };
+
+      recognition.onend = () => {
+        isListening = false;
+        btn.textContent = '🗣️ Dictate Text';
+        btn.classList.remove('animate-pulse');
+        statusEl.textContent = 'Voice captured! You can edit the text or save your story.';
+      };
+
+      recognition.start();
+    }
+
+    init();
+  </script>
+</body>
+</html>
